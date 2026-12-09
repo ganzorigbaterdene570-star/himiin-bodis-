@@ -107,6 +107,7 @@
   .order-stat__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
   .order-stat__value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .order-stat__value.is-over { color: var(--bad); }
+  .substance-tab--group { border-style: dashed; }
   .substance-group { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--ink-400); text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
   td.num.is-over { color: var(--bad); font-weight: 600; }
   .order-stat__value.is-done { color: var(--good); }
@@ -961,25 +962,45 @@
       wrap.innerHTML = '<span class="order-empty">Илэрц олдсонгүй.</span>';
       return;
     }
-    var shown = {};
-    list.forEach(function (s) {
-      if (s.group && !shown[s.group]) {
-        shown[s.group] = true;
-        var h = document.createElement("div");
-        h.className = "substance-group";
-        h.textContent = s.group;
-        wrap.appendChild(h);
-      }
+    state.openGroups = state.openGroups || {};
+    var currentGroup = current && current.group;
+    var groupDone = {};
+    function addTab(s) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "substance-tab" + (s.name === state.selectedSubstance ? " is-active" : "");
       btn.innerHTML = s.name + '<span class="unit-tag">(' + s.unit + ')</span>';
       btn.addEventListener("click", function () {
         state.selectedSubstance = s.name;
+        if (!s.group) state.openGroups = {};
         renderCurrent();
         document.getElementById("substanceDisclosure").removeAttribute("open");
       });
       wrap.appendChild(btn);
+    }
+    list.forEach(function (s) {
+      if (!s.group) { addTab(s); return; }
+      if (groupDone[s.group]) return;
+      groupDone[s.group] = true;
+      var members = list.filter(function (m) { return m.group === s.group; });
+      var open = !!query || !!state.openGroups[s.group] || currentGroup === s.group;
+      var gbtn = document.createElement("button");
+      gbtn.type = "button";
+      gbtn.className = "substance-tab substance-tab--group" + (currentGroup === s.group ? " is-active" : "");
+      gbtn.innerHTML = (open ? "▾ " : "▸ ") + s.group + '<span class="unit-tag">(' + members.length + ')</span>';
+      gbtn.addEventListener("click", function () {
+        if (open && !query && currentGroup !== s.group) { state.openGroups[s.group] = false; }
+        else if (open && currentGroup === s.group) { state.openGroups = {}; state.openGroups[s.group] = false; state.selectedSubstance = (state.data.substances.filter(function (x) { return !x.group; })[0] || {}).name; renderCurrent(); return; }
+        else { state.openGroups[s.group] = true; }
+        renderSubstanceTabs(state.data);
+      });
+      wrap.appendChild(gbtn);
+      if (open) {
+        var br = document.createElement("div");
+        br.style.flexBasis = "100%"; br.style.height = "0";
+        wrap.appendChild(br);
+        members.forEach(addTab);
+      }
     });
   }
 
