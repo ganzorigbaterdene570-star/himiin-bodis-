@@ -107,6 +107,8 @@
   .order-stat__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
   .order-stat__value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .order-stat__value.is-over { color: var(--bad); }
+  .panel[hidden] { display: none; }
+  td.num.is-over { color: var(--bad); font-weight: 600; }
   .order-stat__value.is-done { color: var(--good); }
   .contract-tag { font-size: 11px; font-weight: 600; color: #7a7a72; background: rgba(0,0,0,.05); border-radius: 6px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
   .contract-tag--done { color: var(--good); background: rgba(45,125,90,.12); }
@@ -328,6 +330,21 @@
           </tr>
         </thead>
         <tbody id="orderBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="itemsPanel" hidden>
+    <div class="panel__head">
+      <span class="panel__title">Бүтээгдэхүүний жагсаалт</span>
+      <span class="panel__hint" id="itemsHint"></span>
+    </div>
+    <div class="table-wrap" style="margin-top:6px;">
+      <table>
+        <thead>
+          <tr><th>№</th><th>Нэр</th><th>Нийлүүлэгч</th><th>Нэгж</th><th class="num">Захиалсан</th><th class="num">Ирсэн</th><th class="num">Зөрүү</th></tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
       </table>
     </div>
   </section>
@@ -978,6 +995,24 @@
     if (state.data) renderSubstanceTabs(state.data);
   });
 
+  function renderItems(data, substanceName) {
+    var panel = document.getElementById("itemsPanel");
+    var items = (data.items || []).filter(function (i) { return i.substance === substanceName; });
+    panel.hidden = !items.length;
+    if (!items.length) return;
+    var ord = 0, rec = 0;
+    document.getElementById("itemsBody").innerHTML = items.map(function (i, n) {
+      ord += i.ordered; rec += i.received;
+      var diff = i.received - i.ordered;
+      var diffText = diff === 0 ? "—" : (diff > 0 ? "+" : "−") + Math.abs(diff);
+      var cls = diff < 0 ? "" : (diff > 0 ? " is-over" : "");
+      return "<tr><td>" + (n + 1) + "</td><td>" + i.name + "</td><td>" + i.company + "</td><td>" + i.unit + "</td>" +
+        '<td class="num">' + i.ordered + '</td><td class="num">' + i.received + '</td>' +
+        '<td class="num' + cls + '">' + diffText + "</td></tr>";
+    }).join("");
+    document.getElementById("itemsHint").textContent = items.length + " нэр төрөл · захиалсан " + ord + " · ирсэн " + rec;
+  }
+
   function renderCurrent() {
     var data = state.data;
     if (!data.substances || !data.substances.length) return;
@@ -995,6 +1030,7 @@
     renderBars(derived, unit);
     renderTable(derived, unit, data.transactions);
     renderOrders(orderStats, unit, data.orders || []);
+    renderItems(data, state.selectedSubstance);
     populateCompanySelect(data);
     populateSubstanceSelect(data);
     populateOrderSubstanceSelect(data);
