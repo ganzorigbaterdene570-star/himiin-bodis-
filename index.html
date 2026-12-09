@@ -1017,9 +1017,12 @@
   function computeGlobalFulfillment(data) {
     var groups = {};
     var order = [];
+    var groupOf = {};
+    (data.substances || []).forEach(function (s) { if (s.group) groupOf[s.name] = s.group; });
+    function labelOf(name) { return groupOf[name] || name; }
     (data.orders || []).forEach(function (o) {
-      var key = o.company + "||" + o.substance + "||" + (o.contract || "");
-      if (!groups[key]) { groups[key] = { company: o.company, substance: o.substance, contract: o.contract || "", closed: false, totalOrdered: 0 }; order.push(key); }
+      var key = o.company + "||" + labelOf(o.substance) + "||" + (o.contract || "");
+      if (!groups[key]) { groups[key] = { company: o.company, substance: labelOf(o.substance), unit: unitFor(data, o.substance), contract: o.contract || "", closed: false, totalOrdered: 0 }; order.push(key); }
       groups[key].totalOrdered += o.amount;
       if (o.closed) groups[key].closed = true;
     });
@@ -1027,7 +1030,7 @@
     var received = {};
     (data.transactions || []).forEach(function (t) {
       if (t.type !== "Орлого") return;
-      var key = t.company + "||" + t.substance + "||" + (t.contract || "");
+      var key = t.company + "||" + labelOf(t.substance) + "||" + (t.contract || "");
       received[key] = (received[key] || 0) + t.amount;
     });
 
@@ -1035,7 +1038,7 @@
     order.forEach(function (key) {
       var g = groups[key];
       var rec = received[key] || 0;
-      var item = { company: g.company, substance: g.substance, contract: g.contract, closed: g.closed, totalOrdered: g.totalOrdered, received: rec, unit: unitFor(data, g.substance), pending: g.totalOrdered - rec };
+      var item = { company: g.company, substance: g.substance, contract: g.contract, closed: g.closed, totalOrdered: g.totalOrdered, received: rec, unit: g.unit, pending: g.totalOrdered - rec };
       if (g.closed || rec >= g.totalOrdered) completed.push(item); else pending.push(item);
     });
 
