@@ -861,7 +861,7 @@
       var tr = document.createElement("tr");
       tr.innerHTML =
         "<td>" + o.date + "</td>" +
-        "<td>" + o.company + (o.contract ? ' <span class="contract-tag">' + o.contract + '</span>' : '') + (o.closed ? ' <span class="contract-tag contract-tag--done">Гэрээ дүгнэсэн</span>' : '') + "</td>" +
+        "<td>" + o.company + "</td>" +
         '<td class="num">' + fmt(o.amount) + " " + unit + "</td>" +
         '<td class="num">' + (o.unitPrice ? fmtMoney(o.unitPrice) + "₮" : "—") + "</td>" +
         '<td class="num">' + (totalPrice !== null ? fmtMoney(totalPrice) + "₮" : "—") + "</td>" +
