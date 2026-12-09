@@ -1658,6 +1658,419 @@
       "substance": "Хүчил шүлтийн бээлий",
       "amount": 20,
       "contract": "PO2608-46668"
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Давсны хүчил",
+      "amount": 60
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн перманганат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Никелийн нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хар тугалганы исэл",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил (18000072)",
+      "amount": 120
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Цардуул",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Мочевин",
+      "amount": 60300
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Зэврэлт ба тунадас үүсгэхээс сэргийлэгч (METCH-.100)",
+      "amount": 2600
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Зэврэлт ба тунадас үүсгэхээс сэргийлэгч (BET-4001)",
+      "amount": 9900
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Бактер, замаг устгагч",
+      "amount": 3200
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Полиалюминий хлорид",
+      "amount": 175
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн гипохлорид",
+      "amount": 150
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн гидроксид (NaOH)",
+      "amount": 3200
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Биоцид",
+      "amount": 2600
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Nh4oh",
+      "amount": 23920
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн бисульфит",
+      "amount": 2600
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Цахиурын элс 2-4мм",
+      "amount": 1000
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Цахиурын элс 1-2мм",
+      "amount": 5200
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Азотын хүчил",
+      "amount": 60.2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Аммиак",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Аммонийн нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Аммонын хлорид",
+      "amount": 12
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Ацетон с3н6о",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Барийн хлорид",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Бура",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Гидразин /80% NH2NH2*H2O/",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Зэсийн сульфат",
+      "amount": 12
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Йод",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн бихромат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн гидроксид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн оксалат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн хлорид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Калийн хромат",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Кальцийн нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Кальцийн хлорид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Кобальтын сульфат (CoSO4)",
+      "amount": 0.5
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Марганцийн сульфат",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Марганцийн хлорид",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Метилоранж",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Молибдат аммиони",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Мөнгөний нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн сульфид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн гидроксид (18000748)",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Натрийн нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Тиосульфат натри",
+      "amount": 48
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Төмөрийн сульфат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Төмөрийн хлорид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Трилон Б",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Устөрөгчийн хэт исэл",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "ФЕНОЛФТАЛЕЙН C20H14O4-25гр",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Фосфорын хүчил",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хайлуурын хүчил",
+      "amount": 18
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хар тугалганы нитрат",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хар тугалганы хлорид",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Цагаан тугалган хлорид",
+      "amount": 2
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Цууны хүчил",
+      "amount": 6
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Этилийн спирт",
+      "amount": 4
+    },
+    {
+      "date": "2026.12.09",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Эриохром хар",
+      "amount": 1
     }
   ],
   "orders": [
@@ -2216,355 +2629,414 @@
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Давсны хүчил",
-      "amount": 60
+      "amount": 60,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн перманганат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Никелийн нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Хар тугалганы исэл",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил (18000072)",
-      "amount": 120
+      "amount": 120,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Цардуул",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Мочевин",
-      "amount": 60300
+      "amount": 60300,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Зэврэлт ба тунадас үүсгэхээс сэргийлэгч (METCH-.100)",
-      "amount": 2600
+      "amount": 2600,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Зэврэлт ба тунадас үүсгэхээс сэргийлэгч (BET-4001)",
-      "amount": 9900
+      "amount": 9900,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Бактер, замаг устгагч",
-      "amount": 3200
+      "amount": 3200,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Полиалюминий хлорид",
-      "amount": 175
+      "amount": 175,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн гипохлорид",
-      "amount": 150
+      "amount": 150,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн гидроксид (NaOH)",
-      "amount": 3200
+      "amount": 3200,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Биоцид",
-      "amount": 2600
+      "amount": 2600,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Nh4oh",
-      "amount": 23920
+      "amount": 23920,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн бисульфит",
-      "amount": 2600
+      "amount": 2600,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Цахиурын элс 2-4мм",
-      "amount": 1000
+      "amount": 1000,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Цахиурын элс 1-2мм",
-      "amount": 5200
+      "amount": 5200,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Азотын хүчил",
-      "amount": 60.2
+      "amount": 60.2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Аммиак",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Аммонийн нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Аммонын хлорид",
-      "amount": 12
+      "amount": 12,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Ацетон с3н6о",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Барийн хлорид",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Бура",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Гидразин /80% NH2NH2*H2O/",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Зэсийн сульфат",
-      "amount": 12
+      "amount": 12,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Йод",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн бихромат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн гидроксид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн оксалат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн хлорид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Калийн хромат",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Кальцийн нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Кальцийн хлорид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Кобальтын сульфат (CoSO4)",
-      "amount": 0.5
+      "amount": 0.5,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Марганцийн сульфат",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Марганцийн хлорид",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Метилоранж",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Молибдат аммиони",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Мөнгөний нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн сульфид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн гидроксид (18000748)",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Натрийн нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Тиосульфат натри",
-      "amount": 48
+      "amount": 48,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Төмөрийн сульфат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Төмөрийн хлорид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Трилон Б",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Устөрөгчийн хэт исэл",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "ФЕНОЛФТАЛЕЙН C20H14O4-25гр",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Фосфорын хүчил",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Хайлуурын хүчил",
-      "amount": 18
+      "amount": 18,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Хар тугалганы нитрат",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Хар тугалганы хлорид",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Цагаан тугалган хлорид",
-      "amount": 2
+      "amount": 2,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Цууны хүчил",
-      "amount": 6
+      "amount": 6,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Этилийн спирт",
-      "amount": 4
+      "amount": 4,
+      "closed": true
     },
     {
       "date": "2026.12.09",
       "company": "Цэцүүх ХХК",
       "substance": "Эриохром хар",
-      "amount": 1
+      "amount": 1,
+      "closed": true
     }
   ],
   "groupSettings": {
