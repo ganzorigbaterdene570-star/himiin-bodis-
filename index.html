@@ -1047,6 +1047,9 @@
       if (!groups[key]) { groups[key] = { company: o.company, substance: labelOf(o.substance), unit: unitFor(data, o.substance), contract: o.contract || "", closed: false, totalOrdered: 0 }; order.push(key); }
       groups[key].totalOrdered += o.amount;
       if (o.closed) groups[key].closed = true;
+      var gm = groups[key].members = groups[key].members || {};
+      gm[o.substance] = gm[o.substance] || { o: 0, r: 0 };
+      gm[o.substance].o += o.amount;
     });
 
     var received = {};
@@ -1054,12 +1057,21 @@
       if (t.type !== "Орлого") return;
       var key = t.company + "||" + labelOf(t.substance) + "||" + (t.contract || "");
       received[key] = (received[key] || 0) + t.amount;
+      var gm = groups[key] && groups[key].members;
+      if (gm && gm[t.substance]) gm[t.substance].r += t.amount;
     });
+    var gset = data.groupSettings || {};
 
     var completed = [], pending = [];
     order.forEach(function (key) {
       var g = groups[key];
       var rec = received[key] || 0;
+      if (gset[g.substance] && gset[g.substance].countOnly && g.members) {
+        var names = Object.keys(g.members);
+        g.totalOrdered = names.length;
+        rec = names.filter(function (n) { return g.members[n].r >= g.members[n].o; }).length;
+        g.unit = "нэр төрөл";
+      }
       var item = { company: g.company, substance: g.substance, contract: g.contract, closed: g.closed, totalOrdered: g.totalOrdered, received: rec, unit: g.unit, pending: g.totalOrdered - rec };
       if (g.closed || rec >= g.totalOrdered) completed.push(item); else pending.push(item);
     });
