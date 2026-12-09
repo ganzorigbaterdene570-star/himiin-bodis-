@@ -107,6 +107,9 @@
   .order-stat__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
   .order-stat__value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .order-stat__value.is-over { color: var(--bad); }
+  .order-stat__value.is-done { color: var(--good); }
+  .contract-tag { font-size: 11px; font-weight: 600; color: #7a7a72; background: rgba(0,0,0,.05); border-radius: 6px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+  .contract-tag--done { color: var(--good); background: rgba(45,125,90,.12); }
   .order-fill--good { background: linear-gradient(90deg, var(--good-soft), var(--good)); }
   .order-empty { font-size: 13px; color: var(--ink-400); }
 
@@ -600,17 +603,26 @@
     var groupsByCompany = {};
     var order = [];
     orders.forEach(function (o) {
-      if (!groupsByCompany[o.company]) {
-        groupsByCompany[o.company] = { company: o.company, totalOrdered: 0, orders: [] };
-        order.push(o.company);
+      var key = o.company + "||" + (o.contract || "");
+      if (!groupsByCompany[key]) {
+        groupsByCompany[key] = { company: o.company, contract: o.contract || "", closed: false, totalOrdered: 0, orders: [] };
+        order.push(key);
       }
-      groupsByCompany[o.company].totalOrdered += o.amount;
-      groupsByCompany[o.company].orders.push(o);
+      groupsByCompany[key].totalOrdered += o.amount;
+      if (o.closed) groupsByCompany[key].closed = true;
+      groupsByCompany[key].orders.push(o);
+    });
+
+    var receivedByContract = {};
+    (data.transactions || []).forEach(function (t) {
+      if (t.type !== "Орлого" || t.substance !== substanceName || !t.contract) return;
+      var k = t.company + "||" + t.contract;
+      receivedByContract[k] = (receivedByContract[k] || 0) + t.amount;
     });
 
     var groups = order.map(function (name) {
       var g = groupsByCompany[name];
-      var received = receivedByCompany[name] || 0;
+      var received = g.contract ? (receivedByContract[g.company + "||" + g.contract] || 0) : (receivedByCompany[g.company] || 0);
       var pending = g.totalOrdered - received;
       var percent = g.totalOrdered > 0 ? Math.min(999, (received / g.totalOrdered) * 100) : 0;
 
@@ -625,7 +637,7 @@
       var percentValue = totalOrderedValue > 0 ? Math.min(999, (receivedValue / totalOrderedValue) * 100) : 0;
 
       return {
-        company: g.company, totalOrdered: g.totalOrdered, received: received, pending: pending, percent: percent,
+        company: g.company, contract: g.contract, closed: g.closed, totalOrdered: g.totalOrdered, received: received, pending: pending, percent: percent,
         totalOrderedValue: totalOrderedValue, receivedValue: receivedValue, pendingValue: pendingValue, percentValue: percentValue,
         hasPricing: pricedAmount > 0, orders: g.orders
       };
@@ -815,21 +827,24 @@
     }
     orderStats.groups.forEach(function (g) {
       var pendingIsOver = g.pending < 0;
-      var pct = Math.max(0, Math.min(100, g.percent));
+      var pct = g.closed ? 100 : Math.max(0, Math.min(100, g.percent));
 
       var block = document.createElement("div");
       block.className = "order-company-block";
       block.innerHTML =
         '<div class="bar-row__top">' +
-          '<span class="bar-row__name">' + g.company + '</span>' +
-          '<span class="bar-row__value">' + (g.totalOrdered > 0 ? g.percent.toFixed(1) + "%" : "—") + '</span>' +
+          '<span class="bar-row__name">' + g.company + (g.contract ? ' <span class="contract-tag">Гэрээ ' + g.contract + '</span>' : '') + '</span>' +
+          '<span class="bar-row__value">' + (g.closed ? '✓ Гэрээ дүгнэсэн' : (g.totalOrdered > 0 ? g.percent.toFixed(1) + "%" : "—")) + '</span>' +
         '</div>' +
         '<div class="bar-track"><div class="bar-fill order-fill--good" style="width:' + pct + '%"></div></div>' +
         '<div class="order-stats">' +
           '<div class="order-stat"><span class="order-stat__label">Захиалсан</span><span class="order-stat__value">' + fmt(g.totalOrdered) + " " + unit + '</span></div>' +
           '<div class="order-stat"><span class="order-stat__label">Ирсэн</span><span class="order-stat__value">' + fmt(g.received) + " " + unit + '</span></div>' +
-          '<div class="order-stat"><span class="order-stat__label">' + (pendingIsOver ? "Илүү ирсэн" : "Хүлээгдэж буй") + '</span>' +
-            '<span class="order-stat__value' + (pendingIsOver ? " is-over" : "") + '">' + fmt(Math.abs(g.pending)) + " " + unit + '</span></div>' +
+          (g.closed
+            ? '<div class="order-stat"><span class="order-stat__label">Төлөв</span><span class="order-stat__value is-done">Дууссан</span></div>' +
+              (g.pending > 0 ? '<div class="order-stat"><span class="order-stat__label">Дутуу ирсэн</span><span class="order-stat__value">' + fmt(g.pending) + " " + unit + '</span></div>' : '')
+            : '<div class="order-stat"><span class="order-stat__label">' + (pendingIsOver ? "Илүү ирсэн" : "Хүлээгдэж буй") + '</span>' +
+              '<span class="order-stat__value' + (pendingIsOver ? " is-over" : "") + '">' + fmt(Math.abs(g.pending)) + " " + unit + '</span></div>') +
         '</div>';
       wrap.appendChild(block);
     });
@@ -846,7 +861,7 @@
       var tr = document.createElement("tr");
       tr.innerHTML =
         "<td>" + o.date + "</td>" +
-        "<td>" + o.company + "</td>" +
+        "<td>" + o.company + (o.contract ? ' <span class="contract-tag">' + o.contract + '</span>' : '') + (o.closed ? ' <span class="contract-tag contract-tag--done">Гэрээ дүгнэсэн</span>' : '') + "</td>" +
         '<td class="num">' + fmt(o.amount) + " " + unit + "</td>" +
         '<td class="num">' + (o.unitPrice ? fmtMoney(o.unitPrice) + "₮" : "—") + "</td>" +
         '<td class="num">' + (totalPrice !== null ? fmtMoney(totalPrice) + "₮" : "—") + "</td>" +
@@ -995,15 +1010,16 @@
     var groups = {};
     var order = [];
     (data.orders || []).forEach(function (o) {
-      var key = o.company + "||" + o.substance;
-      if (!groups[key]) { groups[key] = { company: o.company, substance: o.substance, totalOrdered: 0 }; order.push(key); }
+      var key = o.company + "||" + o.substance + "||" + (o.contract || "");
+      if (!groups[key]) { groups[key] = { company: o.company, substance: o.substance, contract: o.contract || "", closed: false, totalOrdered: 0 }; order.push(key); }
       groups[key].totalOrdered += o.amount;
+      if (o.closed) groups[key].closed = true;
     });
 
     var received = {};
     (data.transactions || []).forEach(function (t) {
       if (t.type !== "Орлого") return;
-      var key = t.company + "||" + t.substance;
+      var key = t.company + "||" + t.substance + "||" + (t.contract || "");
       received[key] = (received[key] || 0) + t.amount;
     });
 
@@ -1011,8 +1027,8 @@
     order.forEach(function (key) {
       var g = groups[key];
       var rec = received[key] || 0;
-      var item = { company: g.company, substance: g.substance, totalOrdered: g.totalOrdered, received: rec, unit: unitFor(data, g.substance), pending: g.totalOrdered - rec };
-      if (rec >= g.totalOrdered) completed.push(item); else pending.push(item);
+      var item = { company: g.company, substance: g.substance, contract: g.contract, closed: g.closed, totalOrdered: g.totalOrdered, received: rec, unit: unitFor(data, g.substance), pending: g.totalOrdered - rec };
+      if (g.closed || rec >= g.totalOrdered) completed.push(item); else pending.push(item);
     });
 
     function byCompany(a, b) { return a.company === b.company ? (a.substance < b.substance ? -1 : 1) : (a.company < b.company ? -1 : 1); }
@@ -1038,7 +1054,7 @@
           var valueText = showPending
             ? fmt(it.received) + " / " + fmt(it.totalOrdered) + " " + it.unit
             : fmt(it.totalOrdered) + " " + it.unit;
-          return '<div class="fulfillment-item"><span>' + it.substance + '</span><b>' + valueText + '</b></div>';
+          return '<div class="fulfillment-item"><span>' + it.substance + (it.contract ? ' <span class="contract-tag">' + it.contract + '</span>' : '') + '</span><b>' + valueText + '</b></div>';
         }).join("") +
       '</div>';
     }).join("");
@@ -1181,7 +1197,9 @@
       if (!t || t.date !== expected.date || t.type !== expected.type || t.company !== expected.company || t.substance !== expected.substance || t.amount !== expected.amount) {
         throw new Error("Файл өөр хэн нэгнээр өөрчлөгдсөн байна. Хуудсыг дахин ачаалж (F5), дахин оролдоно уу.");
       }
+      var kept = current.transactions[idx];
       current.transactions[idx] = { date: updated.date, type: updated.type, company: updated.company, substance: updated.substance, amount: updated.amount };
+      if (kept && kept.contract) current.transactions[idx].contract = kept.contract;
       if (current.companies.indexOf(updated.company) === -1) current.companies.push(updated.company);
       if (updated.newSubstanceUnit && !current.substances.some(function (s) { return s.name === updated.substance; })) {
         current.substances.push({ name: updated.substance, unit: updated.newSubstanceUnit });

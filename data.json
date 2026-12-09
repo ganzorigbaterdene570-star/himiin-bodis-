@@ -34,14 +34,16 @@
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 73.56
+      "amount": 73.56,
+      "contract": "00375626"
     },
     {
       "date": "2026.07.08",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 85.4
+      "amount": 85.4,
+      "contract": "00395626"
     },
     {
       "date": "2026.07.12",
@@ -55,35 +57,40 @@
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 181.02
+      "amount": 181.02,
+      "contract": "00395626"
     },
     {
       "date": "2026.07.28",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 114.64
+      "amount": 114.64,
+      "contract": "00395626"
     },
     {
       "date": "2026.08.01",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 121.3
+      "amount": 121.3,
+      "contract": "00395626"
     },
     {
       "date": "2026.08.02",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 37.64
+      "amount": 37.64,
+      "contract": "00395626"
     },
     {
       "date": "2026.08.18",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 526.38
+      "amount": 526.38,
+      "contract": "00435626"
     },
     {
       "date": "2026.08.31",
@@ -97,42 +104,48 @@
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 59.5
+      "amount": 59.5,
+      "contract": "00435626"
     },
     {
       "date": "2026.09.04",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.1
+      "amount": 60.1,
+      "contract": "00375626"
     },
     {
       "date": "2026.09.10",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.071
+      "amount": 60.071,
+      "contract": "00375626"
     },
     {
       "date": "2026.09.17",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.1
+      "amount": 60.1,
+      "contract": "00375626"
     },
     {
       "date": "2026.09.20",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 29.0
+      "amount": 29.0,
+      "contract": "00435626"
     },
     {
       "date": "2026.09.25",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 59.85
+      "amount": 59.85,
+      "contract": "00375626"
     },
     {
       "date": "2026.09.25",
@@ -146,21 +159,24 @@
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 59.65
+      "amount": 59.65,
+      "contract": "00375626"
     },
     {
       "date": "2026.10.05",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.27
+      "amount": 60.27,
+      "contract": "00375626"
     },
     {
       "date": "2026.10.05",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 119.8
+      "amount": 119.8,
+      "contract": "00435626"
     },
     {
       "date": "2026.10.05",
@@ -174,63 +190,72 @@
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.279
+      "amount": 60.279,
+      "contract": "00375626"
     },
     {
       "date": "2026.10.15",
       "type": "Орлого",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 67.5
+      "amount": 67.5,
+      "contract": "00485626"
     },
     {
       "date": "2026.10.21",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 128.17
+      "amount": 128.17,
+      "contract": "00375626"
     },
     {
       "date": "2026.10.27",
       "type": "Орлого",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 60.19
+      "amount": 60.19,
+      "contract": "00375626"
     },
     {
       "date": "2026.10.29",
       "type": "Орлого",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 58.85
+      "amount": 58.85,
+      "contract": "00485626"
     },
     {
       "date": "2026.10.30",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 50.65
+      "amount": 50.65,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.01",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 101.8
+      "amount": 101.8,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.04",
       "type": "Орлого",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 59.25
+      "amount": 59.25,
+      "contract": "00485626"
     },
     {
       "date": "2026.11.08",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 99.9
+      "amount": 99.9,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.13",
@@ -244,7 +269,8 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 102.0
+      "amount": 102.0,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.20",
@@ -258,14 +284,16 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 101.0
+      "amount": 101.0,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.27",
       "type": "Орлого",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 61.15
+      "amount": 61.15,
+      "contract": "00485626"
     },
     {
       "date": "2026.11.27",
@@ -279,35 +307,40 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 75.95
+      "amount": 75.95,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.29",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 77.65
+      "amount": 77.65,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.11.30",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 113.92
+      "amount": 113.92,
+      "contract": "0074-5626"
     },
     {
       "date": "2026.12.01",
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 28.48
+      "amount": 28.48,
+      "contract": "0074-5626"
     },
     {
       "date": "2026.12.04",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 75.4
+      "amount": 75.4,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.12.04",
@@ -321,21 +354,24 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 74.65
+      "amount": 74.65,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.12.08",
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 75.1
+      "amount": 75.1,
+      "contract": "0011-6426"
     },
     {
       "date": "2026.12.08",
       "type": "Орлого",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 59.9
+      "amount": 59.9,
+      "contract": "00485626"
     },
     {
       "date": "2026.07.28",
@@ -456,41 +492,50 @@
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 1020,
-      "unitPrice": 3410000
+      "unitPrice": 3410000,
+      "contract": "00435626",
+      "closed": true
     },
     {
       "date": "2026.09.20",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 540,
-      "unitPrice": 3410000
+      "unitPrice": 3410000,
+      "contract": "00395626",
+      "closed": true
     },
     {
       "date": "2026.11.30",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 569.6,
-      "unitPrice": 5300000
+      "unitPrice": 5300000,
+      "contract": "0074-5626"
     },
     {
       "date": "2026.07.10",
       "company": "Хеви индастрис техноложи групп ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 700,
-      "unitPrice": 2226760
+      "unitPrice": 2226760,
+      "contract": "00375626",
+      "closed": true
     },
     {
       "date": "2026.10.15",
       "company": "Химийн түншлэл ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 810,
-      "unitPrice": 3298200
+      "unitPrice": 3298200,
+      "contract": "00485626"
     },
     {
       "date": "2026.10.30",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 2000
+      "amount": 2000,
+      "contract": "0011-6426"
     }
   ]
 }
