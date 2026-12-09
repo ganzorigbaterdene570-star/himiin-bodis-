@@ -323,7 +323,7 @@
       <table>
         <thead>
           <tr>
-            <th>Огноо</th><th>Компани</th><th class="num">Захиалсан</th><th class="num">Нэгж үнэ</th><th class="num">Нийт үнэ</th>
+            <th>Огноо</th><th>Компани</th><th class="num">Захиалсан</th>
             <th class="num action-col">Үйлдэл</th>
           </tr>
         </thead>
@@ -852,7 +852,7 @@
     var body = document.getElementById("orderBody");
     body.innerHTML = "";
     if (!orderStats.orders.length) {
-      body.innerHTML = '<tr><td colspan="6" class="order-empty">Энэ бодист захиалга бүртгэгдээгүй байна.</td></tr>';
+      body.innerHTML = '<tr><td colspan="4" class="order-empty">Энэ бодист захиалга бүртгэгдээгүй байна.</td></tr>';
       return;
     }
     orderStats.orders.slice().reverse().forEach(function (o) {
@@ -863,8 +863,6 @@
         "<td>" + o.date + "</td>" +
         "<td>" + o.company + "</td>" +
         '<td class="num">' + fmt(o.amount) + " " + unit + "</td>" +
-        '<td class="num">' + (o.unitPrice ? fmtMoney(o.unitPrice) + "₮" : "—") + "</td>" +
-        '<td class="num">' + (totalPrice !== null ? fmtMoney(totalPrice) + "₮" : "—") + "</td>" +
         '<td class="num action-col"><div class="row-actions">' +
           '<button type="button" class="edit-btn" data-idx="' + idx + '">Засах</button>' +
           '<button type="button" class="del-btn" data-idx="' + idx + '">Устгах</button>' +
