@@ -134,6 +134,23 @@
   .delta--out { color: var(--bad); font-weight: 700; }
   .muted { color: var(--ink-400); }
 
+  .company-btn { white-space: nowrap; background: var(--surface-raised); border: 1px solid var(--copper); color: var(--copper-ink); align-self: flex-start; }
+  .company-dialog { width: min(860px, 94vw); height: min(680px, 88vh); padding: 0; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface-raised); color: var(--ink-900); box-shadow: var(--shadow); }
+  .company-dialog[open] { display: flex; flex-direction: column; }
+  .company-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  .company-dialog__head { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .company-dialog__head input { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: inherit; }
+  .company-dialog__body { flex: 1; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .company-item { display: flex; justify-content: space-between; gap: 12px; font: inherit; text-align: left; color: inherit; cursor: pointer;
+    background: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .company-item:hover { border-color: var(--copper); background: var(--copper-soft); }
+  .company-item span { color: var(--ink-400); white-space: nowrap; }
+  .company-sub { border: 1px solid var(--border); border-radius: 8px; flex-shrink: 0; }
+  .company-sub summary { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; cursor: pointer; font-weight: 700; }
+  .company-sub summary b { color: var(--good); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .company-sub table { min-width: 0; }
+
   .footnote { font-size: 12.5px; color: var(--ink-400); padding: 2px 4px 0; }
   .footnote b { color: var(--ink-600); }
 
@@ -276,6 +293,8 @@
     <div class="substance-search-wrap">
       <input type="text" id="substanceSearch" class="substance-search" placeholder="Бодис хайх…" autocomplete="off" />
     </div>
+
+    <button class="btn company-btn" id="companyBtn" type="button">🔍 Байгууллагаар хайх</button>
 
     <details class="substance-disclosure fulfillment-disclosure-inline" id="fulfillmentDisclosure">
       <summary>
@@ -512,6 +531,15 @@
   </section>
 
 </div>
+
+<dialog class="company-dialog" id="companyDialog">
+  <div class="company-dialog__head">
+    <button class="btn btn--ghost" id="companyBack" type="button">← Буцах</button>
+    <input type="text" id="companySearch" placeholder="Байгууллагын нэрээр хайх…" autocomplete="off" />
+    <button class="btn btn--ghost" id="companyClose" type="button">✕</button>
+  </div>
+  <div class="company-dialog__body" id="companyResults"></div>
+</dialog>
 
 <script>
 (function () {
@@ -1089,6 +1117,78 @@
       companies.map(function (c) { return cell(sums[c] || 0); }).join("") +
       cell(income, "monthly-total") + cell(expense) + cell(income - expense) + "</tr>";
   }
+
+  // ---------- Байгууллагаар хайх ----------
+  var companyDialog = document.getElementById("companyDialog");
+  var companySearch = document.getElementById("companySearch");
+  var selectedCompany = null;
+
+  function escHtml(v) {
+    return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderCompanyDialog() {
+    var data = state.data;
+    if (!data) return;
+    var receipts = withContracts(data).filter(function (t) { return t.type === "Орлого"; });
+    var box = document.getElementById("companyResults");
+    document.getElementById("companyBack").style.display = selectedCompany ? "" : "none";
+    companySearch.style.visibility = selectedCompany ? "hidden" : "";
+
+    if (!selectedCompany) {
+      var found = {};
+      receipts.forEach(function (t) {
+        var c = found[t.company] = found[t.company] || { substances: {}, count: 0 };
+        c.substances[t.substance] = true;
+        c.count++;
+      });
+      var q = companySearch.value.trim().toLowerCase();
+      var names = Object.keys(found).filter(function (n) { return n.toLowerCase().indexOf(q) !== -1; }).sort();
+      box.innerHTML = names.map(function (n) {
+        return '<button type="button" class="company-item" data-company="' + escHtml(n) + '"><b>' + escHtml(n) + '</b><span>' +
+          Object.keys(found[n].substances).length + " бодис · " + found[n].count + " орлого</span></button>";
+      }).join("") || '<p class="order-empty">Орлоготой байгууллага олдсонгүй.</p>';
+      return;
+    }
+
+    var bySub = {};
+    receipts.forEach(function (t) {
+      if (t.company !== selectedCompany) return;
+      (bySub[t.substance] = bySub[t.substance] || []).push(t);
+    });
+    var subs = Object.keys(bySub).sort();
+    box.innerHTML = '<div class="panel__title">' + escHtml(selectedCompany) + "</div>" + subs.map(function (name) {
+      var unit = escHtml(unitFor(data, name));
+      var rows = bySub[name].sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      var total = rows.reduce(function (sum, t) { return sum + t.amount; }, 0);
+      return '<details class="company-sub"' + (subs.length <= 3 ? " open" : "") + "><summary><span>" + escHtml(name) + "</span><b>" +
+        fmt(total) + " " + unit + "</b></summary><table><thead><tr><th>Огноо</th><th>Гэрээ</th><th class=\"num\">Орлого</th></tr></thead><tbody>" +
+        rows.map(function (t) {
+          return "<tr><td>" + escHtml(t.date) + "</td><td>" + escHtml(t.contract || "-") + '</td><td class="num delta--in">+' + fmt(t.amount) + " " + unit + "</td></tr>";
+        }).join("") + "</tbody></table></details>";
+    }).join("");
+    box.scrollTop = 0;
+  }
+
+  document.getElementById("companyBtn").addEventListener("click", function () {
+    selectedCompany = null;
+    companySearch.value = "";
+    renderCompanyDialog();
+    companyDialog.showModal();
+    companySearch.focus();
+  });
+  companySearch.addEventListener("input", renderCompanyDialog);
+  document.getElementById("companyResults").addEventListener("click", function (e) {
+    var item = e.target.closest(".company-item");
+    if (!item) return;
+    selectedCompany = item.getAttribute("data-company");
+    renderCompanyDialog();
+  });
+  document.getElementById("companyBack").addEventListener("click", function () {
+    selectedCompany = null;
+    renderCompanyDialog();
+  });
+  document.getElementById("companyClose").addEventListener("click", function () { companyDialog.close(); });
 
   function renderCurrent() {
     var data = state.data;
