@@ -1,6 +1,6 @@
 {
   "company": "Мак Аранжин Зэс ХХК",
-  "lastUpdated": "2026.12.09",
+  "lastUpdated": "2026.12.11",
   "companies": [
     "Цэцүүх ХХК",
     "Хеви индастрис техноложи групп ХХК",
@@ -780,7 +780,7 @@
       "type": "Орлого",
       "company": "Цэцүүх ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 29.0,
+      "amount": 29,
       "contract": "00435626"
     },
     {
@@ -913,7 +913,7 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 102.0,
+      "amount": 102,
       "contract": "0011-6426"
     },
     {
@@ -928,7 +928,7 @@
       "type": "Орлого",
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
-      "amount": 101.0,
+      "amount": 101,
       "contract": "0011-6426"
     },
     {
@@ -2071,6 +2071,13 @@
       "company": "Цэцүүх ХХК",
       "substance": "Эриохром хар",
       "amount": 1
+    },
+    {
+      "date": "2026.12.10",
+      "type": "Орлого",
+      "company": "Qiangdao sincere / Төгс агро ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 25.05
     }
   ],
   "orders": [
