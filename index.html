@@ -597,6 +597,26 @@
     return Math.round(n).toLocaleString("mn-MN");
   }
 
+  // Гэрээ заагаагүй орлогыг тухайн компани, бодисын цорын ганц нээлттэй гэрээнд тооцно.
+  function withContracts(data) {
+    var open = {};
+    (data.orders || []).forEach(function (o) {
+      if (!o.contract || o.closed) return;
+      var done = (data.transactions || []).reduce(function (sum, t) {
+        return t.type === "Орлого" && t.company === o.company && t.substance === o.substance && t.contract === o.contract ? sum + t.amount : sum;
+      }, 0);
+      if (done >= o.amount) return;
+      var key = o.company + "||" + o.substance;
+      open[key] = open[key] || [];
+      if (open[key].indexOf(o.contract) === -1) open[key].push(o.contract);
+    });
+    return (data.transactions || []).map(function (t) {
+      var list = open[t.company + "||" + t.substance];
+      if (t.type !== "Орлого" || t.contract || !list || list.length !== 1) return t;
+      return { date: t.date, type: t.type, company: t.company, substance: t.substance, amount: t.amount, contract: list[0] };
+    });
+  }
+
   function computeOrderStats(data, substanceName, companyRows) {
     var orders = (data.orders || []).filter(function (o) { return o.substance === substanceName; })
       .slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -618,7 +638,7 @@
     });
 
     var receivedByContract = {};
-    (data.transactions || []).forEach(function (t) {
+    withContracts(data).forEach(function (t) {
       if (t.type !== "Орлого" || t.substance !== substanceName || !t.contract) return;
       var k = t.company + "||" + t.contract;
       receivedByContract[k] = (receivedByContract[k] || 0) + t.amount;
@@ -1053,7 +1073,7 @@
     });
 
     var received = {};
-    (data.transactions || []).forEach(function (t) {
+    withContracts(data).forEach(function (t) {
       if (t.type !== "Орлого") return;
       var key = t.company + "||" + labelOf(t.substance) + "||" + (t.contract || "");
       received[key] = (received[key] || 0) + t.amount;
