@@ -108,6 +108,8 @@
   .order-stat__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-400); }
   .order-stat__value { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .order-stat__value.is-over { color: var(--bad); }
+  .monthly-table .monthly-total { background: var(--good-soft); font-weight: 700; }
+  .monthly-table tfoot td { font-weight: 700; border-top: 2px solid var(--border); background: var(--good-soft); }
   .substance-tab--group { border-style: dashed; }
   .substance-group { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--ink-400); text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; }
   td.num.is-over { color: var(--bad); font-weight: 600; }
@@ -332,6 +334,20 @@
           </tr>
         </thead>
         <tbody id="orderBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="monthlyPanel">
+    <div class="panel__head">
+      <span class="panel__title">Сарын тайлан</span>
+      <span class="panel__hint" id="monthlyHint">Сар бүрийн орлого, зарлага</span>
+    </div>
+    <div class="table-wrap" style="margin-top:8px;">
+      <table class="monthly-table">
+        <thead id="monthlyHead"></thead>
+        <tbody id="monthlyBody"></tbody>
+        <tfoot id="monthlyFoot"></tfoot>
       </table>
     </div>
   </section>
@@ -1030,6 +1046,50 @@
     if (state.data) renderSubstanceTabs(state.data);
   });
 
+  function renderMonthly(data, substanceName, unit) {
+    var txns = (data.transactions || []).filter(function (t) { return t.substance === substanceName; });
+    var months = {}, companies = [];
+    txns.forEach(function (t) {
+      var key = t.date.slice(0, 7);
+      var m = months[key] = months[key] || { by: {}, income: 0, expense: 0 };
+      if (t.type === "Орлого") {
+        if (companies.indexOf(t.company) === -1) companies.push(t.company);
+        m.by[t.company] = (m.by[t.company] || 0) + t.amount;
+        m.income += t.amount;
+      } else {
+        m.expense += t.amount;
+      }
+    });
+    function cell(v, cls) {
+      return '<td class="num' + (cls ? " " + cls : "") + '">' + (Math.abs(v) < 0.0005 ? "-" : fmt(v)) + "</td>";
+    }
+    var head = document.getElementById("monthlyHead");
+    var body = document.getElementById("monthlyBody");
+    var foot = document.getElementById("monthlyFoot");
+    document.getElementById("monthlyHint").textContent = "Сар бүрийн орлого, зарлага, " + unit;
+    var keys = Object.keys(months).sort();
+    if (!keys.length) {
+      head.innerHTML = foot.innerHTML = "";
+      body.innerHTML = '<tr><td class="order-empty">Гүйлгээ бүртгэгдээгүй байна.</td></tr>';
+      return;
+    }
+    head.innerHTML = "<tr><th>Сар</th>" +
+      companies.map(function (c) { return '<th class="num">' + c + "</th>"; }).join("") +
+      '<th class="num monthly-total">Нийт орлого</th><th class="num">Зарлага</th><th class="num">Үлдэгдэл</th></tr>';
+    var sums = {}, income = 0, expense = 0;
+    body.innerHTML = keys.map(function (k) {
+      var m = months[k];
+      income += m.income;
+      expense += m.expense;
+      return "<tr><td>" + k + "-р сар</td>" +
+        companies.map(function (c) { var v = m.by[c] || 0; sums[c] = (sums[c] || 0) + v; return cell(v); }).join("") +
+        cell(m.income, "monthly-total") + cell(m.expense) + cell(income - expense) + "</tr>";
+    }).join("");
+    foot.innerHTML = "<tr><td>Нийт</td>" +
+      companies.map(function (c) { return cell(sums[c] || 0); }).join("") +
+      cell(income, "monthly-total") + cell(expense) + cell(income - expense) + "</tr>";
+  }
+
   function renderCurrent() {
     var data = state.data;
     if (!data.substances || !data.substances.length) return;
@@ -1047,6 +1107,7 @@
     renderBars(derived, unit);
     renderTable(derived, unit, data.transactions);
     renderOrders(orderStats, unit, data.orders || []);
+    renderMonthly(data, state.selectedSubstance, unit);
     populateCompanySelect(data);
     populateSubstanceSelect(data);
     populateOrderSubstanceSelect(data);
