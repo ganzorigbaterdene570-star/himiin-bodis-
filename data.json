@@ -2092,6 +2092,62 @@
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 25
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Qiangdao sincere / Төгс агро ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 25,
+      "contract": "0011-6426"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Qiangdao sincere / Төгс агро ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 25,
+      "contract": "0011-6426"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 28.48,
+      "contract": "0074-5626"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 28.48,
+      "contract": "0074-5626"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 28.48,
+      "contract": "0074-5626"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 28.48,
+      "contract": "0074-5626"
+    },
+    {
+      "date": "2026.12.11",
+      "type": "Орлого",
+      "company": "Цэцүүх ХХК",
+      "substance": "Хүхрийн хүчил",
+      "amount": 28.48,
+      "contract": "0074-5626"
     }
   ],
   "orders": [
