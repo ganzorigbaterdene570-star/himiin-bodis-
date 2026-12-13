@@ -1228,6 +1228,7 @@
       box.select();
     });
     box.addEventListener("focus", function () { box.select(); });
+    box.addEventListener("blur", showChosen);
     sel.addEventListener("change", function () { if (!busy) showChosen(); });
     new MutationObserver(clear).observe(sel, { childList: true });
   });
