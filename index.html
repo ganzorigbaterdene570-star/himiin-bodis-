@@ -1216,8 +1216,19 @@
         busy = false;
       }
     });
-    box.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
-    sel.addEventListener("change", function () { if (!busy) clear(); });
+    function showChosen() {
+      [].forEach.call(sel.options, function (o) { o.hidden = false; });
+      var o = sel.selectedOptions[0];
+      box.value = o && o.value !== "__new__" ? o.textContent : "";
+    }
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      showChosen();
+      box.select();
+    });
+    box.addEventListener("focus", function () { box.select(); });
+    sel.addEventListener("change", function () { if (!busy) showChosen(); });
     new MutationObserver(clear).observe(sel, { childList: true });
   });
 
