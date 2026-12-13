@@ -1190,6 +1190,37 @@
   });
   document.getElementById("companyClose").addEventListener("click", function () { companyDialog.close(); });
 
+  // Админ формын сонголтуудад хайлт нэмэх (бодис, компани)
+  ["fSubstance", "fCompany", "oSubstance", "oCompany"].forEach(function (id) {
+    var sel = document.getElementById(id);
+    var box = document.createElement("input");
+    box.type = "search";
+    box.placeholder = "🔍 Хайх…";
+    box.autocomplete = "off";
+    box.style.cssText = "margin-bottom:4px;font:inherit;font-size:12.5px;padding:5px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface-raised);color:inherit;width:100%;box-sizing:border-box;";
+    sel.parentNode.insertBefore(box, sel);
+    var busy = false;
+    function clear() { box.value = ""; [].forEach.call(sel.options, function (o) { o.hidden = false; }); }
+    box.addEventListener("input", function () {
+      var q = box.value.trim().toLowerCase();
+      var first = null;
+      [].forEach.call(sel.options, function (o) {
+        var show = !q || o.value === "__new__" || o.textContent.toLowerCase().indexOf(q) !== -1;
+        o.hidden = !show;
+        if (show && !first && o.value !== "__new__" && o.value !== "") first = o;
+      });
+      if (q && first && (sel.selectedOptions[0] || {}).hidden !== false) {
+        sel.value = first.value;
+        busy = true;
+        sel.dispatchEvent(new Event("change"));
+        busy = false;
+      }
+    });
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
+    sel.addEventListener("change", function () { if (!busy) clear(); });
+    new MutationObserver(clear).observe(sel, { childList: true });
+  });
+
   function renderCurrent() {
     var data = state.data;
     if (!data.substances || !data.substances.length) return;
