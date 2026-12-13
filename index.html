@@ -1042,7 +1042,10 @@
         document.getElementById("substanceDisclosure").removeAttribute("open");
       });
       wrap.appendChild(btn);
+      return btn;
     }
+    state.groupQ = state.groupQ || {};
+    state.groupAll = state.groupAll || {};
     list.forEach(function (s) {
       if (!s.group) { addTab(s); return; }
       if (groupDone[s.group]) return;
@@ -1064,7 +1067,33 @@
         var br = document.createElement("div");
         br.style.flexBasis = "100%"; br.style.height = "0";
         wrap.appendChild(br);
-        members.forEach(addTab);
+        var bar = document.createElement("div");
+        bar.style.cssText = "flex-basis:100%;display:flex;gap:8px;align-items:center;";
+        var gin = document.createElement("input");
+        gin.type = "search"; gin.placeholder = "🔍 " + s.group + " дотроос хайх…"; gin.autocomplete = "off";
+        gin.value = state.groupQ[s.group] || "";
+        gin.style.cssText = "flex:1;max-width:360px;font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);color:inherit;";
+        var tog = document.createElement("button");
+        tog.type = "button"; tog.className = "btn btn--ghost"; tog.style.cssText = "padding:6px 12px;font-size:12px;";
+        bar.appendChild(gin); bar.appendChild(tog);
+        wrap.appendChild(bar);
+        var tabs = members.map(function (m) { return { name: m.name.toLowerCase(), el: addTab(m) }; });
+        function apply() {
+          var q = gin.value.trim().toLowerCase();
+          state.groupQ[s.group] = gin.value;
+          var all = !!query || !!state.groupAll[s.group];
+          tabs.forEach(function (t) {
+            t.el.style.display = (q ? t.name.indexOf(q) !== -1 : all) ? "" : "none";
+          });
+          tog.textContent = all && !q ? "Бүгдийг нуух" : "Бүгдийг харуулах";
+        }
+        gin.addEventListener("input", apply);
+        tog.addEventListener("click", function () {
+          if (gin.value) { gin.value = ""; state.groupAll[s.group] = true; }
+          else state.groupAll[s.group] = !state.groupAll[s.group];
+          apply();
+        });
+        apply();
       }
     });
   }
