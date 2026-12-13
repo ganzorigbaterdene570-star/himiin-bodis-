@@ -2162,6 +2162,13 @@
       "company": "Qiangdao sincere / Төгс агро ХХК",
       "substance": "Хүхрийн хүчил",
       "amount": 24.9
+    },
+    {
+      "date": "2026.12.12",
+      "type": "Зарлага",
+      "company": "Аранжин зэс ХХК",
+      "substance": "Натрийн бисульфит",
+      "amount": 1100
     }
   ],
   "orders": [
