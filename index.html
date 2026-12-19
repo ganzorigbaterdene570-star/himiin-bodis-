@@ -410,7 +410,7 @@
         <thead>
           <tr>
             <th>Он сар</th><th>Компани</th><th>Төрөл</th>
-            <th class="num">Тоо хэмжээ</th><th class="num">Хөдөлгөөн</th><th class="num">Үлдэгдэл</th>
+            <th class="num">Тоо хэмжээ</th><th class="num">Хөдөлгөөн</th><th class="num">Үлдэгдэл</th><th>Бодис</th>
             <th class="num action-col">Үйлдэл</th>
           </tr>
         </thead>
@@ -870,6 +870,7 @@
         '<td class="num">' + fmt(p.amount) + " " + unit + "</td>" +
         '<td class="num ' + (isIn ? "delta--in" : "delta--out") + '">' + (isIn ? "+" : "−") + fmt(p.amount) + "</td>" +
         '<td class="num">' + fmt(p.balance) + "</td>" +
+        "<td>" + p._ref.substance + "</td>" +
         '<td class="num action-col"><div class="row-actions">' +
           '<button type="button" class="edit-btn" data-idx="' + idx + '">Засах</button>' +
           '<button type="button" class="del-btn" data-idx="' + idx + '">Устгах</button>' +
