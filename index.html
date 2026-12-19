@@ -134,6 +134,9 @@
   .delta--out { color: var(--bad); font-weight: 700; }
   .muted { color: var(--ink-400); }
 
+  .report-mode { display: inline-flex; gap: 6px; margin-right: auto; margin-left: 12px; }
+  .report-mode .btn { padding: 4px 12px; font-size: 12px; }
+  .report-mode .btn.is-on { background: var(--copper-soft); border-color: var(--copper); color: var(--copper-ink); }
   .company-btn { white-space: nowrap; background: var(--surface-raised); border: 1px solid var(--copper); color: var(--copper-ink); align-self: flex-start; }
   .company-dialog { width: min(860px, 94vw); height: min(680px, 88vh); padding: 0; border: 1px solid var(--border); border-radius: 12px;
     background: var(--surface-raised); color: var(--ink-900); box-shadow: var(--shadow); }
@@ -359,7 +362,11 @@
 
   <section class="panel" id="monthlyPanel">
     <div class="panel__head">
-      <span class="panel__title">Сарын тайлан</span>
+      <span class="panel__title" id="monthlyTitle">Сарын тайлан</span>
+      <span class="report-mode" id="reportMode">
+        <button type="button" class="btn btn--ghost is-on" data-mode="month">Сараар</button>
+        <button type="button" class="btn btn--ghost" data-mode="week">7 хоногоор</button>
+      </span>
       <span class="panel__hint" id="monthlyHint">Сар бүрийн орлого, зарлага</span>
     </div>
     <div class="table-wrap" style="margin-top:8px;">
@@ -1105,9 +1112,23 @@
 
   function renderMonthly(data, substanceName, unit) {
     var txns = (data.transactions || []).filter(function (t) { return t.substance === substanceName; });
+    var weekly = state.reportMode === "week";
+    var labels = {};
+    function periodKey(date) {
+      if (!weekly) return date.slice(0, 7);
+      var p = date.split(".").map(Number);
+      var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+      var back = (dt.getUTCDay() + 1) % 7; // 7 хоног бямба гаригаас эхэлнэ
+      var st = new Date(dt.getTime() - back * 86400000), en = new Date(st.getTime() + 6 * 86400000);
+      function two(n) { return (n < 10 ? "0" : "") + n; }
+      function md(x) { return two(x.getUTCMonth() + 1) + "." + two(x.getUTCDate()); }
+      var key = st.getUTCFullYear() + "." + md(st);
+      labels[key] = key + " – " + md(en);
+      return key;
+    }
     var months = {}, companies = [];
     txns.forEach(function (t) {
-      var key = t.date.slice(0, 7);
+      var key = periodKey(t.date);
       var m = months[key] = months[key] || { by: {}, income: 0, expense: 0 };
       if (t.type === "Орлого") {
         if (companies.indexOf(t.company) === -1) companies.push(t.company);
@@ -1123,14 +1144,18 @@
     var head = document.getElementById("monthlyHead");
     var body = document.getElementById("monthlyBody");
     var foot = document.getElementById("monthlyFoot");
-    document.getElementById("monthlyHint").textContent = "Сар бүрийн орлого, зарлага, " + unit;
+    document.getElementById("monthlyHint").textContent = (weekly ? "7 хоног бүрийн орлого, зарлага, " : "Сар бүрийн орлого, зарлага, ") + unit;
+    document.getElementById("monthlyTitle").textContent = weekly ? "7 хоногийн тайлан" : "Сарын тайлан";
+    [].forEach.call(document.querySelectorAll("#reportMode .btn"), function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-mode") === (weekly ? "week" : "month"));
+    });
     var keys = Object.keys(months).sort();
     if (!keys.length) {
       head.innerHTML = foot.innerHTML = "";
       body.innerHTML = '<tr><td class="order-empty">Гүйлгээ бүртгэгдээгүй байна.</td></tr>';
       return;
     }
-    head.innerHTML = "<tr><th>Сар</th>" +
+    head.innerHTML = "<tr><th>" + (weekly ? "7 хоног" : "Сар") + "</th>" +
       companies.map(function (c) { return '<th class="num">' + c + "</th>"; }).join("") +
       '<th class="num monthly-total">Нийт орлого</th><th class="num">Зарлага</th><th class="num">Үлдэгдэл</th></tr>';
     var sums = {}, income = 0, expense = 0;
@@ -1138,7 +1163,7 @@
       var m = months[k];
       income += m.income;
       expense += m.expense;
-      return "<tr><td>" + k + "-р сар</td>" +
+      return "<tr><td>" + (weekly ? labels[k] : k + "-р сар") + "</td>" +
         companies.map(function (c) { var v = m.by[c] || 0; sums[c] = (sums[c] || 0) + v; return cell(v); }).join("") +
         cell(m.income, "monthly-total") + cell(m.expense) + cell(income - expense) + "</tr>";
     }).join("");
@@ -1260,6 +1285,13 @@
     box.addEventListener("blur", showChosen);
     sel.addEventListener("change", function () { if (!busy) showChosen(); });
     new MutationObserver(clear).observe(sel, { childList: true });
+  });
+
+  document.getElementById("reportMode").addEventListener("click", function (e) {
+    var b = e.target.closest(".btn");
+    if (!b) return;
+    state.reportMode = b.getAttribute("data-mode");
+    if (state.data) renderMonthly(state.data, state.selectedSubstance, unitFor(state.data, state.selectedSubstance));
   });
 
   function renderCurrent() {
